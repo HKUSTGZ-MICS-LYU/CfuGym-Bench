@@ -868,6 +868,9 @@ def _job_record(args, state: JobState, *, returncode: int | None, cancelled: boo
     run_root = runs.run_dir(state.spec.run_id)
     report_path, report, report_error = _load_report(run_root)
     agent = _read_json(run_root / "agent.json")
+    soft_landing = _read_json(run_root / "soft_landing.json")
+    if not isinstance(soft_landing, dict):
+        soft_landing = {}
     submission_exists = (run_root / "submission.json").exists()
     usage = _load_usage(run_root)
     candidate, task_digest = _candidate_identity(run_root, report)
@@ -938,10 +941,20 @@ def _job_record(args, state: JobState, *, returncode: int | None, cancelled: boo
     if report_trigger not in ("budget_exhausted", "timeout"):
         report_trigger = None
     grade_trigger = report_trigger
+    soft_trigger = soft_landing.get("trigger")
+    if soft_trigger not in ("budget_exhausted", "timeout"):
+        soft_trigger = None
+    soft_reason = soft_landing.get("reason")
+    if not isinstance(soft_reason, str) or not re.fullmatch(
+        r"[a-z][a-z0-9_.-]{0,63}", soft_reason
+    ):
+        soft_reason = None
     if grade_trigger is None and budget_exhausted:
         grade_trigger = "budget_exhausted"
     if grade_trigger is None and status == "timeout":
         grade_trigger = "timeout"
+    if grade_trigger is None and soft_trigger is not None:
+        grade_trigger = soft_trigger
     forced_grade = isinstance(report, dict) and report.get("forced_grade") is True
     return {
         "run_id": state.spec.run_id,
@@ -959,6 +972,7 @@ def _job_record(args, state: JobState, *, returncode: int | None, cancelled: boo
         "budget_exhausted": budget_exhausted,
         "forced_grade": forced_grade,
         "grade_trigger": grade_trigger,
+        "soft_landing_reason": soft_reason,
         "usage": usage,
         "elapsed_s": round(max(0.0, elapsed_s), 3),
         "exit_code": returncode,
@@ -988,6 +1002,7 @@ def _cancelled_record(spec: JobSpec) -> dict:
         "budget_exhausted": False,
         "forced_grade": False,
         "grade_trigger": None,
+        "soft_landing_reason": None,
         "correctness_ok": None,
         "timing_ok": None,
         "cost_ok": None,

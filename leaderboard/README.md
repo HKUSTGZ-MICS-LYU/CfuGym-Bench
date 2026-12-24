@@ -196,6 +196,28 @@ Yosys and Vivado results separately.
   snapshot USD per million tokens. Omit unknown prices or usage for **N/A**.
   Include failed attempts. The leaderboard shows summed `input_tokens` (cached
   included) and `output_tokens`, plus per-task counts in the details view.
+
+## Publish a completed batch
+
+Use the publisher instead of copying fields by hand. It resolves a batch hash
+or full batch id, reads `summary.json`, the run recipes and each per-run
+`bench_*.json` report, validates the derived entry with the leaderboard rules,
+updates `leaderboard/results.json`, and rebuilds the Pages directory:
+
+```bash
+python3 -m leaderboard.publish 94d2 --dry-run
+python3 -m leaderboard.publish 94d2 --replace --push
+```
+
+`94d2` is the short hash of `bench-20261224-042819-94d2`; the full batch id or
+a batch directory path works too. The command derives the rule from
+`cost_backend`, the suite from `preset`, and the model/provider/effort from the
+batch recipe and the referenced LLM config. It refuses unsupported or
+incomplete batches, duplicate configurations unless `--replace` is given, and
+failed records without a failure reason. Use `--model-name`, `--provider`, or
+`--reasoning-effort` only for a genuinely new configuration whose display
+label is not in the local config. `--push` commits only
+`leaderboard/results.json` and pushes the current branch.
   Input-token totals also show a superscript cache-hit ratio
   (`cached_input_tokens / input_tokens`; the tooltip gives the cached token
   count). Missing usage makes that total and ratio **N/A**. Full averages 19

@@ -106,7 +106,9 @@ const failureReasonLabels = {
   reference_mismatch: 'result mismatch',
   hardware_integrity_failed: 'hardware integrity check failed',
   protected_workload_modified: 'protected workload body modified',
-  co_design_unchanged: 'hardware/workload changes incomplete'
+  co_design_unchanged: 'hardware/workload changes incomplete',
+  grading_failed: 'grading failed',
+  seal_failed: 'sealed submission could not be created'
 };
 function failureReasonLabel(reason) {
   if (!reason) return '';

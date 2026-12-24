@@ -245,7 +245,12 @@ class PilotTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'soft landing seal failed after budget_exhausted'):
                 cli.dispatch(args)
         grade.assert_not_called()
-        self.assertFalse((runs.run_dir('soft-invalid') / 'submission.json').exists())
+        root = runs.run_dir('soft-invalid')
+        self.assertFalse((root / 'submission.json').exists())
+        soft = json.loads((root / 'soft_landing.json').read_text())
+        self.assertFalse(soft['sealed'])
+        self.assertEqual(soft['trigger'], 'budget_exhausted')
+        self.assertEqual(soft['reason'], 'co_design_unchanged')
 
     def test_run_and_grade_requires_image_and_maps_sim_environment(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):

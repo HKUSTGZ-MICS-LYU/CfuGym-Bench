@@ -497,6 +497,24 @@ def _soft_landing_provenance(trigger: str, *, forced_grade: bool) -> dict:
     return provenance
 
 
+def _soft_landing_failure_code(exc: Exception) -> str:
+    text = str(exc).lower()
+    if 'co-design requires both hardware and workload changes' in text:
+        return 'co_design_unchanged'
+    if any(part in text for part in (
+        'protected', 'verifier', 'placeholder', 'original interface',
+    )):
+        return 'protected_workload_modified'
+    return 'seal_failed'
+
+
+def _record_soft_landing(root: Path, payload: dict) -> None:
+    try:
+        runs.publish(Path(root) / 'soft_landing.json', payload)
+    except (OSError, FileExistsError):
+        pass
+
+
 def _grade_environment_values(args):
     enabled = os.getenv('CFU_ISOLATED_SIM', '1') if args.isolated_sim is None else str(int(args.isolated_sim))
     if enabled not in ('0', '1'):
@@ -712,6 +730,11 @@ def dispatch(args):
                 )
             except ValueError as exc:
                 if soft_trigger is not None and args.command == 'run-and-grade':
+                    _record_soft_landing(root, {
+                        'sealed': False,
+                        'trigger': soft_trigger,
+                        'reason': _soft_landing_failure_code(exc),
+                    })
                     raise ValueError(
                         f'soft landing seal failed after {soft_trigger}: {exc}'
                     ) from exc
@@ -721,6 +744,12 @@ def dispatch(args):
                 and args.command == 'run-and-grade'
                 and not had_submission
             )
+        if soft_trigger is not None and args.command == 'run-and-grade':
+            _record_soft_landing(root, {
+                'sealed': True,
+                'trigger': soft_trigger,
+                'forced_grade': forced_grade,
+            })
         if soft_trigger is not None and args.command == 'run-and-grade':
             provenance = _soft_landing_provenance(soft_trigger, forced_grade=forced_grade)
         if args.command != 'run-and-grade':
