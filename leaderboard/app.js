@@ -103,7 +103,10 @@ const failureReasonLabels = {
   yosys_failed: 'cost estimation failed',
   invalid_submission: 'invalid submission',
   reference_invalid: 'reference invalid',
-  reference_mismatch: 'result mismatch'
+  reference_mismatch: 'result mismatch',
+  hardware_integrity_failed: 'hardware integrity check failed',
+  protected_workload_modified: 'protected workload body modified',
+  co_design_unchanged: 'hardware/workload changes incomplete'
 };
 function failureReasonLabel(reason) {
   if (!reason) return '';
