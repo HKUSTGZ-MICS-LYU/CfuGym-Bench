@@ -32,20 +32,26 @@
             }
           },
           "wikisort": {
-            "status": "timeout",
+            "status": "invalid",
             "usage": {
               "input_tokens": 11433137,
               "cached_input_tokens": 9935488,
               "output_tokens": 188385
-            }
+            },
+            "reason": "hardware_integrity_failed",
+            "forced_grade": true,
+            "grade_trigger": "timeout"
           },
           "xgboost": {
-            "status": "timeout",
+            "status": "invalid",
             "usage": {
               "input_tokens": 18827064,
               "cached_input_tokens": 17040896,
               "output_tokens": 163549
-            }
+            },
+            "reason": "protected_workload_modified",
+            "forced_grade": true,
+            "grade_trigger": "timeout"
           },
           "picojpeg": {
             "status": "passed",
@@ -69,12 +75,16 @@
         "plan_first": false,
         "results": {
           "nettle-sha256": {
-            "status": "budget_exhausted",
+            "status": "invalid",
             "usage": {
               "input_tokens": 20064414,
               "cached_input_tokens": 19251072,
               "output_tokens": 87852
-            }
+            },
+            "reason": "protected_workload_modified",
+            "budget_exhausted": true,
+            "forced_grade": true,
+            "grade_trigger": "budget_exhausted"
           },
           "tarfind": {
             "status": "passed",
@@ -108,12 +118,16 @@
             }
           },
           "picojpeg": {
-            "status": "budget_exhausted",
+            "status": "invalid",
             "usage": {
               "input_tokens": 19764423,
               "cached_input_tokens": 18820224,
               "output_tokens": 250736
-            }
+            },
+            "reason": "hardware_integrity_failed",
+            "budget_exhausted": true,
+            "forced_grade": true,
+            "grade_trigger": "budget_exhausted"
           }
         }
       },
@@ -196,7 +210,9 @@
               "input_tokens": 12122049,
               "cached_input_tokens": 11191296,
               "output_tokens": 469515
-            }
+            },
+            "reason": "co_design_unchanged",
+            "grade_trigger": "timeout"
           },
           "tarfind": {
             "status": "passed",
@@ -226,7 +242,9 @@
               "input_tokens": 9752680,
               "cached_input_tokens": 8689408,
               "output_tokens": 243612
-            }
+            },
+            "reason": "co_design_unchanged",
+            "grade_trigger": "timeout"
           },
           "picojpeg": {
             "status": "failed",
@@ -541,12 +559,16 @@
             }
           },
           "xgboost": {
-            "status": "budget_exhausted",
+            "status": "invalid",
             "usage": {
               "input_tokens": 19794992,
               "cached_input_tokens": 18766848,
               "output_tokens": 230397
-            }
+            },
+            "reason": "protected_workload_modified",
+            "budget_exhausted": true,
+            "forced_grade": true,
+            "grade_trigger": "budget_exhausted"
           },
           "picojpeg": {
             "status": "passed",
