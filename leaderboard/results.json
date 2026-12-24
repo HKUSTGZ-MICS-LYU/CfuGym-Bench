@@ -668,20 +668,32 @@
             }
           },
           "xgboost": {
-            "status": "budget_exhausted",
+            "status": "passed",
             "usage": {
               "input_tokens": 19979030,
               "cached_input_tokens": 19779400,
               "output_tokens": 55227
-            }
+            },
+            "reference_cycles": 11243354,
+            "cfu_cycles": 117660,
+            "num_cells": 1460,
+            "budget_exhausted": true,
+            "forced_grade": true,
+            "grade_trigger": "budget_exhausted"
           },
           "picojpeg": {
-            "status": "budget_exhausted",
+            "status": "passed",
             "usage": {
               "input_tokens": 20014738,
               "cached_input_tokens": 19813784,
               "output_tokens": 60108
-            }
+            },
+            "reference_cycles": 2348865,
+            "cfu_cycles": 192462,
+            "num_cells": 2698,
+            "budget_exhausted": true,
+            "forced_grade": true,
+            "grade_trigger": "budget_exhausted"
           }
         }
       }
@@ -740,12 +752,17 @@
             }
           },
           "huffbench": {
-            "status": "timeout",
+            "status": "passed",
             "usage": {
               "input_tokens": 9949608,
               "cached_input_tokens": 9350320,
               "output_tokens": 105516
-            }
+            },
+            "reference_cycles": 758687,
+            "cfu_cycles": 170551,
+            "num_cells": 74580,
+            "forced_grade": true,
+            "grade_trigger": "timeout"
           },
           "matmult-int": {
             "status": "passed",
@@ -1144,12 +1161,16 @@
             }
           },
           "tflm-dwconv3x3-int8": {
-            "status": "timeout",
+            "status": "passed",
             "usage": {
               "input_tokens": 13667289,
               "cached_input_tokens": 13065600,
               "output_tokens": 278850
-            }
+            },
+            "reference_cycles": 181481,
+            "cfu_cycles": 4782,
+            "num_cells": 35662,
+            "grade_trigger": "timeout"
           },
           "tflm-bmm-qk-int8": {
             "status": "passed",
