@@ -56,6 +56,21 @@ python3 -m cfubench benchmark --preset mini \
 
 The variable name is determined by the config's `api_key_env` field (for example `DEEPSEEK_API_KEY`); do not commit real keys. An inline `api_key` field is also supported, but the environment-variable form is preferred.
 
+### Optional SOCKS5 upstream for model traffic
+
+Set `CFUBENCH_SOCKS5` on the host before running the usual command **without** `gcp`/`graftcp`. Wrapping the entire benchmark can cause Vivado to crash under process tracing, even with an IP allowlist.
+
+```bash
+export CFUBENCH_SOCKS5=socks5h://127.0.0.1:1080
+uv run --locked python -m cfubench benchmark --preset mini \
+  --agent codex --auth-mode host-login --model gpt-6.3-astra --cost-backend vivado
+unset CFUBENCH_SOCKS5  # restore direct connections
+```
+
+Use `socks5h://` for proxy-side destination DNS (recommended), or `socks5://` for local DNS. For authentication supply `socks5h://USER:PASSWORD@HOST:PORT` via a secret manager, percent-encoding special characters in each credential. Use a trusted proxy: SOCKS5 authentication itself is not encrypted.
+
+This covers closed-track Codex host-login (after domain/port checks) and `--llm-config` model requests from either agent. It does not proxy arbitrary open-track traffic, Docker, or Vivado. The sandbox still sees only the local relay, not the SOCKS credentials. An unset or empty value keeps direct TCP; a failed SOCKS connection never falls back to direct.
+
 ## Quick start
 
 Requirements: [`uv`](https://docs.astral.sh/uv/), Docker, an `opencode` binary, and the Embench/SW submodules. The host Python runtime environment is pinned in [`pyproject.toml`](pyproject.toml) and [`uv.lock`](uv.lock); the pinned RISC-V/EDA toolchain stays inside [`containers/cfubench/Dockerfile`](containers/cfubench/Dockerfile). If Docker reports a permission error, prefix commands with `sg docker -c '...'`.

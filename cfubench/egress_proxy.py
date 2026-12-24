@@ -4,10 +4,8 @@ The solver container stays on Docker ``--network none`` and talks to this proxy
 through the existing ``/run/cfubench/llm.sock`` + ``llm-relay`` loopback bridge
 using standard ``HTTPS_PROXY=http://127.0.0.1:18080``.
 
-Because the outbound TCP ``connect()`` happens in this host process, wrapping
-``cfubench`` with a syscall proxy such as ``gcp``/``graftcp`` transparently
-routes Codex's HTTPS traffic through the host tunnel while keeping non-allowlisted
-destinations (for example ``github.com``) blocked with HTTP 403.
+``CFUBENCH_SOCKS5`` routes only approved outbound connections through a host
+SOCKS5 proxy. The allowlist is checked before opening any upstream socket.
 """
 
 from __future__ import annotations
@@ -21,6 +19,8 @@ import socket
 import socketserver
 import threading
 from typing import Callable, Iterable
+
+from . import upstream
 
 
 DEFAULT_CODEX_ALLOWED_HOSTS = (
@@ -171,7 +171,7 @@ class EgressProxy:
         self.connect_timeout = float(connect_timeout)
         self.idle_timeout = float(idle_timeout)
         self._semaphore = threading.Semaphore(max(1, int(max_tunnels)))
-        self._connector = connector or (lambda addr, timeout: socket.create_connection(addr, timeout=timeout))
+        self._connector = connector or upstream.socks_connector() or socket.create_connection
         self._lock = threading.Lock()
         self._allowed_counts: Counter[str] = Counter()
         self._blocked_counts: Counter[str] = Counter()

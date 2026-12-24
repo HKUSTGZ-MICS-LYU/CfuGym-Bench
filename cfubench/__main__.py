@@ -13,7 +13,7 @@ import tempfile
 import time
 from uuid import uuid4
 
-from . import broker, codex, egress_proxy, embench, llm_config, llm_proxy, opencode, platform_snapshot, runs
+from . import broker, codex, egress_proxy, embench, llm_config, llm_proxy, opencode, platform_snapshot, runs, upstream
 
 
 def _add_agent_args(cmd):
@@ -545,6 +545,11 @@ def grade_environment(args):
 
 
 def dispatch(args):
+    if args.command in ('benchmark', 'run', 'run-and-grade', 'repair') and (
+        getattr(args, 'llm_config', None) or (args.agent == 'codex' and not args.allow_network)
+    ):
+        # Reject invalid configuration before creating run directories or spawning jobs.
+        upstream.socks_connector()
     if args.command == 'host-check':
         from . import host_checks
         return host_checks.run(args.suite)

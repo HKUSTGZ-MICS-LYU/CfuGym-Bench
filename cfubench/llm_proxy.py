@@ -21,6 +21,7 @@ import uuid
 
 from agents.cfu_design_agent.runtime import llm_config as llm_config_mod
 from agents.cfu_design_agent.runtime.request_audit import RequestAudit
+from . import upstream
 
 
 _FORBIDDEN_AUDIT_KEYS = frozenset({
@@ -634,6 +635,7 @@ class LlmProxy:
         clock: Callable[[], float] | None = None,
     ) -> None:
         self.cfg = dict(llm_cfg)
+        self._connector = upstream.socks_connector()
         self.budget = budget or BudgetPolicy()
         self.audit = audit
         self.listen_sock = Path(listen_sock) if listen_sock is not None else None
@@ -953,6 +955,10 @@ class LlmProxy:
             )
         else:
             conn = http.client.HTTPConnection(host, port, timeout=timeout)
+        if self._connector is not None:
+            # Override TCP dialing on this connection only. HTTPSConnection still
+            # handles SNI and certificate verification against the model host.
+            conn._create_connection = self._connector
         try:
             conn.request("POST", full_path, body=body_bytes, headers=headers)
             resp = conn.getresponse()

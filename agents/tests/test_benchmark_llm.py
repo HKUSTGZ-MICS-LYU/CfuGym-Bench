@@ -40,6 +40,10 @@ class FakeUpstream(BaseHTTPRequestHandler):
 
 class LlmConfigAndProxyTest(unittest.TestCase):
     def setUp(self):
+        # Keep the local HTTP fixture independent of the operator's upstream.
+        direct = mock.patch.dict(os.environ, CFUBENCH_SOCKS5='')
+        direct.start()
+        self.addCleanup(direct.stop)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name).resolve()

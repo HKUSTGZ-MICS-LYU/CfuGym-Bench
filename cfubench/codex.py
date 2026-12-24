@@ -290,7 +290,7 @@ def _parse_shell_command(command: str, *, source: str) -> tuple[dict[str, str], 
             if idx < len(tokens) and tokens[idx].startswith("-"):
                 raise ValueError(
                     f"codex {source} passes flags to host proxy wrapper {tok!r}; "
-                    "pass --codex-bin codex and wrap `cfubench` with `gcp`/`graftcp` instead"
+                    "pass --codex-bin codex and configure CFUBENCH_SOCKS5 on the host instead"
                 )
             continue
         match = _ENV_ASSIGN_RE.match(tok)
