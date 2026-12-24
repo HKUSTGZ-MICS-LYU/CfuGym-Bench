@@ -1452,6 +1452,116 @@
             }
           }
         }
+      },
+      {
+        "model": "Muse Ember 1.1",
+        "provider": "Meta",
+        "agent": "opencode",
+        "language": "spinal",
+        "reasoning_effort": "high",
+        "plan_first": false,
+        "results": {
+          "nettle-sha256": {
+            "status": "passed",
+            "reference_cycles": 13876,
+            "cfu_cycles": 2495,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.773,
+            "hold_slack_ns": 0.005,
+            "cfu_area": {
+              "lut": 3918.0,
+              "ff": 1788.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 7923552,
+              "cached_input_tokens": 7706936,
+              "output_tokens": 61140
+            }
+          },
+          "tarfind": {
+            "status": "passed",
+            "reference_cycles": 5676,
+            "cfu_cycles": 1088,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.381,
+            "hold_slack_ns": 0.008,
+            "cfu_area": {
+              "lut": 1569.0,
+              "ff": 1997.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 8003729,
+              "cached_input_tokens": 7775732,
+              "output_tokens": 54432
+            }
+          },
+          "wikisort": {
+            "status": "passed",
+            "reference_cycles": 2011625,
+            "cfu_cycles": 127020,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.217,
+            "hold_slack_ns": 0.024,
+            "cfu_area": {
+              "lut": 1491.0,
+              "ff": 2835.0,
+              "bram_36k": 2.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 13987958,
+              "cached_input_tokens": 13600776,
+              "output_tokens": 70511
+            }
+          },
+          "xgboost": {
+            "status": "passed",
+            "reference_cycles": 11243354,
+            "cfu_cycles": 1958554,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.111,
+            "hold_slack_ns": 0.007,
+            "cfu_area": {
+              "lut": 1054.0,
+              "ff": 1529.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 7013739,
+              "cached_input_tokens": 6625884,
+              "output_tokens": 74515
+            }
+          },
+          "picojpeg": {
+            "status": "passed",
+            "reference_cycles": 2348865,
+            "cfu_cycles": 1718173,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.617,
+            "hold_slack_ns": 0.005,
+            "cfu_area": {
+              "lut": 4423.0,
+              "ff": 1792.0,
+              "bram_36k": 0.0,
+              "dsp": 5.0
+            },
+            "usage": {
+              "input_tokens": 5189624,
+              "cached_input_tokens": 4967064,
+              "output_tokens": 43660
+            }
+          }
+        }
       }
     ]
   }
