@@ -515,12 +515,18 @@ def _git_publish(path: Path, message: str) -> dict:
     ).strip()
     if not status:
         return {"changed": False, "commit": None, "pushed": False}
-    subprocess.run(["git", "-C", str(repo), "add", "--", relative], check=True)
-    subprocess.run(
-        ["git", "-C", str(repo), "commit", "--only", "-m", message, "--", relative],
-        check=True,
-    )
-    subprocess.run(["git", "-C", str(repo), "push"], check=True)
+    for argv in (
+        ["add", "--", relative],
+        ["commit", "--only", "-m", message, "--", relative],
+        ["push"],
+    ):
+        result = subprocess.run(
+            ["git", "-C", str(repo), *argv],
+            text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout).strip()
+            raise ValueError(f"git {' '.join(argv[:2])} failed: {detail}")
     commit = subprocess.check_output(
         ["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], text=True
     ).strip()
