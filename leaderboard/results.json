@@ -1562,6 +1562,116 @@
             }
           }
         }
+      },
+      {
+        "model": "GPT-6.2 Sol",
+        "provider": "OpenAI",
+        "agent": "codex",
+        "language": "spinal",
+        "reasoning_effort": "high",
+        "plan_first": false,
+        "results": {
+          "nettle-sha256": {
+            "status": "passed",
+            "reference_cycles": 13876,
+            "cfu_cycles": 1104,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.054,
+            "hold_slack_ns": 0.007,
+            "cfu_area": {
+              "lut": 1773.0,
+              "ff": 1644.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 6131991,
+              "cached_input_tokens": 6038948,
+              "output_tokens": 19662
+            }
+          },
+          "tarfind": {
+            "status": "passed",
+            "reference_cycles": 5676,
+            "cfu_cycles": 276,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.607,
+            "hold_slack_ns": 0.023,
+            "cfu_area": {
+              "lut": 918.0,
+              "ff": 1049.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 9333847,
+              "cached_input_tokens": 9221855,
+              "output_tokens": 21706
+            }
+          },
+          "wikisort": {
+            "status": "passed",
+            "reference_cycles": 2011625,
+            "cfu_cycles": 22739,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.84,
+            "hold_slack_ns": 0.004,
+            "cfu_area": {
+              "lut": 629.0,
+              "ff": 710.0,
+              "bram_36k": 1.5,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 10652747,
+              "cached_input_tokens": 10534185,
+              "output_tokens": 26328
+            }
+          },
+          "xgboost": {
+            "status": "passed",
+            "reference_cycles": 11243354,
+            "cfu_cycles": 211419,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.092,
+            "hold_slack_ns": 0.011,
+            "cfu_area": {
+              "lut": 421.0,
+              "ff": 294.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 13221966,
+              "cached_input_tokens": 13089463,
+              "output_tokens": 27808
+            }
+          },
+          "picojpeg": {
+            "status": "passed",
+            "reference_cycles": 2348865,
+            "cfu_cycles": 238801,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.796,
+            "hold_slack_ns": 0.01,
+            "cfu_area": {
+              "lut": 3947.0,
+              "ff": 4545.0,
+              "bram_36k": 0.0,
+              "dsp": 6.0
+            },
+            "usage": {
+              "input_tokens": 10223252,
+              "cached_input_tokens": 10084714,
+              "output_tokens": 27309
+            }
+          }
+        }
       }
     ],
     "full": [
