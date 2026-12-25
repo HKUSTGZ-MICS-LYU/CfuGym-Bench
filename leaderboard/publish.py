@@ -35,6 +35,7 @@ SCHEMA = "cfubench-benchmark/1"
 USAGE_FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens")
 CODEX_MODELS = {
     "gpt-6.3-astra": ("GPT-6.3 Astra", "OpenAI"),
+    "gpt-6.2-sol": ("GPT-6.2 Sol", "OpenAI"),
 }
 PROVIDER_ALIASES = {
     "HKUST-GZ": "HKUST(GZ)",
