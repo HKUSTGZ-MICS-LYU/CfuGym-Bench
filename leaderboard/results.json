@@ -2456,6 +2456,396 @@
             }
           }
         }
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "provider": "OpenAI",
+        "agent": "codex",
+        "language": "verilog",
+        "reasoning_effort": "high",
+        "plan_first": false,
+        "results": {
+          "aha-mont64": {
+            "status": "passed",
+            "reference_cycles": 18944,
+            "cfu_cycles": 584,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.983,
+            "hold_slack_ns": 0.02,
+            "cfu_area": {
+              "lut": 534.0,
+              "ff": 572.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 6938026,
+              "cached_input_tokens": 6837353,
+              "output_tokens": 27546
+            }
+          },
+          "crc32": {
+            "status": "passed",
+            "reference_cycles": 38022,
+            "cfu_cycles": 703,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.368,
+            "hold_slack_ns": 0.008,
+            "cfu_area": {
+              "lut": 122.0,
+              "ff": 115.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 4444766,
+              "cached_input_tokens": 4359709,
+              "output_tokens": 19048
+            }
+          },
+          "depthconv": {
+            "status": "passed",
+            "reference_cycles": 23810,
+            "cfu_cycles": 445,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.972,
+            "hold_slack_ns": 0.004,
+            "cfu_area": {
+              "lut": 398.0,
+              "ff": 372.0,
+              "bram_36k": 0.0,
+              "dsp": 2.0
+            },
+            "usage": {
+              "input_tokens": 8372347,
+              "cached_input_tokens": 8237115,
+              "output_tokens": 39885
+            }
+          },
+          "edn": {
+            "status": "passed",
+            "reference_cycles": 96104,
+            "cfu_cycles": 3621,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.16,
+            "hold_slack_ns": 0.021,
+            "cfu_area": {
+              "lut": 1172.0,
+              "ff": 566.0,
+              "bram_36k": 0.0,
+              "dsp": 4.0
+            },
+            "usage": {
+              "input_tokens": 9109404,
+              "cached_input_tokens": 8972342,
+              "output_tokens": 46909
+            }
+          },
+          "huffbench": {
+            "status": "passed",
+            "reference_cycles": 758687,
+            "cfu_cycles": 14809,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.283,
+            "hold_slack_ns": 0.016,
+            "cfu_area": {
+              "lut": 634.0,
+              "ff": 234.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 10493898,
+              "cached_input_tokens": 10341322,
+              "output_tokens": 45833
+            }
+          },
+          "matmult-int": {
+            "status": "passed",
+            "reference_cycles": 197457,
+            "cfu_cycles": 3121,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.135,
+            "hold_slack_ns": 0.002,
+            "cfu_area": {
+              "lut": 441.0,
+              "ff": 272.0,
+              "bram_36k": 0.0,
+              "dsp": 4.0
+            },
+            "usage": {
+              "input_tokens": 4566927,
+              "cached_input_tokens": 4475597,
+              "output_tokens": 20017
+            }
+          },
+          "md5sum": {
+            "status": "passed",
+            "reference_cycles": 115375,
+            "cfu_cycles": 1523,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.689,
+            "hold_slack_ns": 0.01,
+            "cfu_area": {
+              "lut": 298.0,
+              "ff": 355.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 5791413,
+              "cached_input_tokens": 5686296,
+              "output_tokens": 23685
+            }
+          },
+          "nettle-aes": {
+            "status": "passed",
+            "reference_cycles": 79765,
+            "cfu_cycles": 2783,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.221,
+            "hold_slack_ns": 0.006,
+            "cfu_area": {
+              "lut": 339.0,
+              "ff": 454.0,
+              "bram_36k": 1.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 7083146,
+              "cached_input_tokens": 6970280,
+              "output_tokens": 31302
+            }
+          },
+          "nettle-sha256": {
+            "status": "passed",
+            "reference_cycles": 13876,
+            "cfu_cycles": 327,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.619,
+            "hold_slack_ns": 0.015,
+            "cfu_area": {
+              "lut": 562.0,
+              "ff": 562.0,
+              "bram_36k": 0.5,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 5916918,
+              "cached_input_tokens": 5812787,
+              "output_tokens": 24694
+            }
+          },
+          "nsichneu": {
+            "status": "passed",
+            "reference_cycles": 5977,
+            "cfu_cycles": 180,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.894,
+            "hold_slack_ns": 0.001,
+            "cfu_area": {
+              "lut": 73.0,
+              "ff": 116.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 6246087,
+              "cached_input_tokens": 6141226,
+              "output_tokens": 26185
+            }
+          },
+          "picojpeg": {
+            "status": "passed",
+            "reference_cycles": 2348865,
+            "cfu_cycles": 70502,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 1.897,
+            "hold_slack_ns": 0.01,
+            "cfu_area": {
+              "lut": 851.0,
+              "ff": 558.0,
+              "bram_36k": 0.5,
+              "dsp": 2.0
+            },
+            "usage": {
+              "input_tokens": 11492977,
+              "cached_input_tokens": 11340648,
+              "output_tokens": 39263
+            }
+          },
+          "qrduino": {
+            "status": "passed",
+            "reference_cycles": 1877561,
+            "cfu_cycles": 21752,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.415,
+            "hold_slack_ns": 0.017,
+            "cfu_area": {
+              "lut": 149.0,
+              "ff": 187.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 10784127,
+              "cached_input_tokens": 10649721,
+              "output_tokens": 46547
+            }
+          },
+          "sglib-combined": {
+            "status": "passed",
+            "reference_cycles": 288932,
+            "cfu_cycles": 4988,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.052,
+            "hold_slack_ns": 0.014,
+            "cfu_area": {
+              "lut": 199.0,
+              "ff": 90.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 7416524,
+              "cached_input_tokens": 7313510,
+              "output_tokens": 27904
+            }
+          },
+          "slre": {
+            "status": "passed",
+            "reference_cycles": 78196,
+            "cfu_cycles": 607,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.8,
+            "hold_slack_ns": 0.007,
+            "cfu_area": {
+              "lut": 214.0,
+              "ff": 170.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 6199170,
+              "cached_input_tokens": 6098757,
+              "output_tokens": 29954
+            }
+          },
+          "statemate": {
+            "status": "passed",
+            "reference_cycles": 4298,
+            "cfu_cycles": 370,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.31,
+            "hold_slack_ns": 0.013,
+            "cfu_area": {
+              "lut": 118.0,
+              "ff": 112.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 10780325,
+              "cached_input_tokens": 10625558,
+              "output_tokens": 37601
+            }
+          },
+          "tarfind": {
+            "status": "passed",
+            "reference_cycles": 5676,
+            "cfu_cycles": 232,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.273,
+            "hold_slack_ns": 0.022,
+            "cfu_area": {
+              "lut": 175.0,
+              "ff": 244.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 6212148,
+              "cached_input_tokens": 6109196,
+              "output_tokens": 29215
+            }
+          },
+          "ud": {
+            "status": "passed",
+            "reference_cycles": 1756,
+            "cfu_cycles": 308,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.173,
+            "hold_slack_ns": 0.015,
+            "cfu_area": {
+              "lut": 565.0,
+              "ff": 256.0,
+              "bram_36k": 0.0,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 9877532,
+              "cached_input_tokens": 9746152,
+              "output_tokens": 31607
+            }
+          },
+          "wikisort": {
+            "status": "passed",
+            "reference_cycles": 2011625,
+            "cfu_cycles": 37421,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.118,
+            "hold_slack_ns": 0.023,
+            "cfu_area": {
+              "lut": 286.0,
+              "ff": 191.0,
+              "bram_36k": 1.5,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 6113820,
+              "cached_input_tokens": 6017026,
+              "output_tokens": 18310
+            }
+          },
+          "xgboost": {
+            "status": "passed",
+            "reference_cycles": 11243354,
+            "cfu_cycles": 114218,
+            "part": "xcau25p-ffvb676-2-e",
+            "target_frequency_mhz": 100.0,
+            "setup_slack_ns": 2.299,
+            "hold_slack_ns": 0.018,
+            "cfu_area": {
+              "lut": 331.0,
+              "ff": 256.0,
+              "bram_36k": 0.5,
+              "dsp": 0.0
+            },
+            "usage": {
+              "input_tokens": 6142653,
+              "cached_input_tokens": 6039726,
+              "output_tokens": 21513
+            }
+          }
+        }
       }
     ]
   }
